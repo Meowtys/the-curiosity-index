@@ -1,9 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import GitHubActivity from '../components/GitHubActivity.astro';
 import TechBadge from '../components/TechBadge.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import avatar from '../assets/avatar.jpg';
 import { SITE, EXPERIENCE, SOCIAL_LINKS, CORE_STACK } from '../data/site';
 
 const allProjects = await getCollection('projects');
@@ -14,12 +17,33 @@ const featuredProjects = allProjects
 
 <BaseLayout title={`${SITE.name} — ${SITE.subtitle}`} description={SITE.description}>
   <section class="border-b border-hairline pb-10 sm:pb-12">
-    <h1 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
-      {SITE.name}
-    </h1>
-    <p class="mt-2 text-base font-medium text-ink-muted sm:text-lg">
-      {SITE.role} · {SITE.location}
+    <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-hairline bg-surface-elevated/70 px-3 py-1 font-mono text-xs text-ink-muted">
+      <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-emerald-500"></span>
+      <span>Open to collaborations · Tanjay City, PH</span>
     </p>
+
+    <div class="flex items-center gap-4 sm:gap-5">
+      <div class="h-16 w-16 shrink-0 overflow-hidden rounded-sm border border-hairline-strong bg-surface-elevated sm:h-[72px] sm:w-[72px]">
+        <Image
+          src={avatar}
+          alt={`Portrait of ${SITE.name}`}
+          widths={[144, 216]}
+          sizes="(min-width: 40rem) 72px, 64px"
+          loading="eager"
+          fetchpriority="high"
+          class="block h-full w-full object-cover object-top"
+        />
+      </div>
+      <div class="min-w-0">
+        <h1 class="font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+          {SITE.name}
+        </h1>
+        <p class="mt-1.5 text-base font-medium text-ink-muted sm:text-lg">
+          {SITE.role}
+        </p>
+      </div>
+    </div>
+
     <p class="mt-5 max-w-[62ch] text-base leading-relaxed text-ink sm:text-lg">
       {SITE.bio}
     </p>
@@ -48,13 +72,14 @@ const featuredProjects = allProjects
                 href={item.href}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
-                class="tap-target inline-flex min-h-7 items-center text-ink-muted underline decoration-hairline-strong underline-offset-[0.25em] transition-colors hover:text-accent hover:decoration-accent"
+                class="tap-target inline-flex min-h-7 items-center gap-1.5 text-ink-muted underline decoration-hairline-strong underline-offset-[0.25em] transition-colors hover:text-accent hover:decoration-accent"
               >
-                {item.label}
+                <SocialIcon label={item.label} class="h-3.5 w-3.5 shrink-0" />
+                <span>{item.label}</span>
                 {item.external && (
                   <>
                     <span class="visually-hidden"> (opens in a new tab)</span>
-                    <span aria-hidden="true" class="ml-0.5 text-xs">↗</span>
+                    <span aria-hidden="true" class="text-xs">↗</span>
                   </>
                 )}
               </a>
@@ -67,9 +92,12 @@ const featuredProjects = allProjects
 
   <section class="mt-12 border-b border-hairline pb-12 sm:mt-14 sm:pb-14">
     <div class="flex flex-wrap items-baseline justify-between gap-4">
-      <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">
-        Projects
-      </h2>
+      <div class="flex items-baseline gap-2.5">
+        <span aria-hidden="true" class="font-mono text-xs font-medium tabular-nums text-accent">01</span>
+        <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">
+          Projects
+        </h2>
+      </div>
       {
         // Only link out when the index holds projects this page doesn't show.
         allProjects.length > featuredProjects.length && (
@@ -100,13 +128,16 @@ const featuredProjects = allProjects
     </div>
   </section>
 
-  <GitHubActivity />
+  <GitHubActivity indexNumber="02" />
 
   <section class="mt-12 border-b border-hairline pb-10 sm:mt-14 sm:pb-12">
     <div class="flex flex-wrap items-baseline justify-between gap-4">
-      <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">
-        Core Stack
-      </h2>
+      <div class="flex items-baseline gap-2.5">
+        <span aria-hidden="true" class="font-mono text-xs font-medium tabular-nums text-accent">03</span>
+        <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">
+          Core Stack
+        </h2>
+      </div>
       <a
         href="/about/"
         class="tap-target group inline-flex min-h-7 items-center text-sm font-medium text-accent no-underline"
@@ -130,9 +161,12 @@ const featuredProjects = allProjects
 
   <section class="mt-12 border-b border-hairline pb-6 sm:mt-14 sm:pb-8">
     <div class="flex flex-wrap items-baseline justify-between gap-4">
-      <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">
-        Experience & Community
-      </h2>
+      <div class="flex items-baseline gap-2.5">
+        <span aria-hidden="true" class="font-mono text-xs font-medium tabular-nums text-accent">04</span>
+        <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">
+          Experience & Community
+        </h2>
+      </div>
       <a
         href="/about/"
         class="tap-target group inline-flex min-h-7 items-center text-sm font-medium text-accent no-underline"
@@ -147,17 +181,23 @@ const featuredProjects = allProjects
     <ul role="list" class="mt-6 divide-y divide-hairline border-t border-hairline">
       {
         EXPERIENCE.map((item) => (
-          <li class="py-4 sm:py-5">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 class="font-display text-lg font-bold text-ink">
-                {item.organization}
-                <span class="font-sans text-sm font-normal text-ink-muted"> · {item.title}</span>
-              </h3>
-              <span class="font-mono text-xs tabular-nums text-ink-muted">{item.period}</span>
+          <li class="flex items-start gap-3.5 py-4 sm:py-5">
+            <span
+              aria-hidden="true"
+              class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xs border border-hairline-strong bg-surface-elevated font-mono text-xs font-semibold text-ink"
+            >{item.monogram}</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 class="font-display text-lg font-bold text-ink">
+                  {item.organization}
+                  <span class="font-sans text-sm font-normal text-ink-muted"> · {item.title}</span>
+                </h3>
+                <span class="font-mono text-xs tabular-nums text-ink-muted">{item.period}</span>
+              </div>
+              <p class="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-ink-muted">
+                {item.summary}
+              </p>
             </div>
-            <p class="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-ink-muted">
-              {item.summary}
-            </p>
           </li>
         ))
       }
@@ -165,9 +205,12 @@ const featuredProjects = allProjects
   </section>
 
   <section class="mt-12 sm:mt-14">
-    <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">
-      Get in Touch
-    </h2>
+    <div class="flex items-baseline gap-2.5">
+      <span aria-hidden="true" class="font-mono text-xs font-medium tabular-nums text-accent">05</span>
+      <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">
+        Get in Touch
+      </h2>
+    </div>
     <p class="mt-2 max-w-[58ch] text-sm leading-relaxed text-ink-muted sm:text-base">
       Open to software collaborations, full-stack projects, and conversations around web and mobile development.
     </p>
@@ -180,13 +223,14 @@ const featuredProjects = allProjects
               href={item.href}
               target={item.external ? '_blank' : undefined}
               rel={item.external ? 'noopener noreferrer' : undefined}
-              class="tap-target group inline-flex min-h-7 items-center font-medium text-ink no-underline hover:text-accent"
+              class="tap-target group inline-flex min-h-7 items-center gap-1.5 font-medium text-ink no-underline hover:text-accent"
             >
+              <SocialIcon label={item.label} class="h-3.5 w-3.5 shrink-0 text-ink-muted transition-colors group-hover:text-accent" />
               <span class="underline decoration-accent decoration-1 underline-offset-[0.25em]">{item.label}: <span class="ml-1 font-mono text-xs text-ink-muted group-hover:text-accent">{item.handle}</span></span>
               {item.external && (
                 <>
                   <span class="visually-hidden"> (opens in a new tab)</span>
-                  <span aria-hidden="true" class="ml-1 text-xs">↗</span>
+                  <span aria-hidden="true" class="text-xs">↗</span>
                 </>
               )}
             </a>

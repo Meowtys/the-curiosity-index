@@ -13,6 +13,7 @@ export interface SocialLink {
 export interface ExperienceItem {
   title: string;
   organization: string;
+  monogram: string;
   period: string;
   location: string;
   summary: string;
@@ -21,6 +22,7 @@ export interface ExperienceItem {
 
 export interface EducationItem {
   institution: string;
+  monogram: string;
   degree: string;
   period: string;
   location: string;
@@ -90,6 +92,7 @@ export const EXPERIENCE: readonly ExperienceItem[] = [
   {
     title: 'Software Quality Assurance Intern',
     organization: 'eGetinnz',
+    monogram: 'eG',
     period: 'Jun 2026 – Aug 2026',
     location: 'Remote',
     summary:
@@ -103,6 +106,7 @@ export const EXPERIENCE: readonly ExperienceItem[] = [
   {
     title: 'Event Host',
     organization: 'SugarPy Meetup Event (Negros Island Python User Group)',
+    monogram: 'SP',
     period: 'September 2025',
     location: 'DICT Digital Transformation Center · Dumaguete City',
     summary:
@@ -114,6 +118,7 @@ export const EXPERIENCE: readonly ExperienceItem[] = [
   {
     title: 'Teaching Assistant',
     organization: 're:load Agentic AI Edition',
+    monogram: 'rL',
     period: 'September 2025',
     location: 'Dumaguete City, Philippines',
     summary:
@@ -125,6 +130,7 @@ export const EXPERIENCE: readonly ExperienceItem[] = [
   {
     title: 'Founder & Technician',
     organization: 'WesTech',
+    monogram: 'WT',
     period: '2020 – Present',
     location: 'Tanjay City, Philippines',
     summary:
@@ -139,6 +145,7 @@ export const EXPERIENCE: readonly ExperienceItem[] = [
 export const EDUCATION: readonly EducationItem[] = [
   {
     institution: 'Foundation University',
+    monogram: 'FU',
     degree: 'Bachelor of Science (BS) in Computer Science',
     period: '2025 – 2027',
     location: 'Dumaguete City, Philippines',
@@ -149,6 +156,7 @@ export const EDUCATION: readonly EducationItem[] = [
   },
   {
     institution: 'Silliman University',
+    monogram: 'SU',
     degree: 'Bachelor of Science (BS) in Computer Science',
     period: '2021 – 2025',
     location: 'Dumaguete City, Philippines',

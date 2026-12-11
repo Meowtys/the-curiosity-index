@@ -191,3 +191,16 @@ test('built contact page includes 1-click email copy button and case study pages
   assert.match(projectHtml, /youre-here\.vercel\.app/, 'projects/here/index.html must include live URL');
   assert.match(projectHtml, /<a href="https:\/\/youre-here\.vercel\.app"[^>]*class="[^"]*tap-target/, 'projects/here/index.html liveUrl link must include .tap-target');
 });
+
+test('built home and about pages render portrait avatar, sticky header, status pill, index numbers, and org monograms', () => {
+  const homeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+  assert.match(homeHtml, /<header[^>]*sticky[^>]*backdrop-blur/, 'index.html header must be sticky with backdrop blur');
+  assert.match(homeHtml, /alt="Portrait of Westen Dasig"/, 'index.html must include portrait avatar with alt text');
+  assert.match(homeHtml, /Open to collaborations/, 'index.html must render status pill');
+  assert.match(homeHtml, />01<\/span>/, 'index.html must render editorial section index numbers');
+  assert.match(homeHtml, />eG<\/span>/, 'index.html must render org monogram badges');
+
+  const aboutHtml = fs.readFileSync(path.join(distDir, 'about/index.html'), 'utf8');
+  assert.match(aboutHtml, /alt="Portrait of Westen Dasig"/, 'about/index.html must include portrait avatar with alt text');
+  assert.match(aboutHtml, />FU<\/span>/, 'about/index.html must render school monogram badges');
+});

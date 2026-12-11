@@ -408,3 +408,26 @@ test('site.ts exports CORE_STACK and getStatusBadgeClass, and TechBadge componen
   assert.match(indexPage, /Experience & Community/, 'Home page must title the experience section Experience & Community');
   assert.doesNotMatch(indexPage, /Hardware & Community/, 'Home page must not title the experience section Hardware & Community');
 });
+
+test('visual upgrades: portrait avatar, sticky header, social icons, status pill, index numbers, and org monograms exist', () => {
+  assert.ok(fs.existsSync(path.join(root, 'src/assets/avatar.jpg')), 'src/assets/avatar.jpg must exist');
+  assert.ok(fs.existsSync(path.join(root, 'src/components/SocialIcon.astro')), 'src/components/SocialIcon.astro must exist');
+
+  const header = fs.readFileSync(path.join(root, 'src/components/Header.astro'), 'utf8');
+  assert.match(header, /\bsticky\b[\s\S]*?\btop-0\b[\s\S]*?\bbackdrop-blur/, 'Header must be sticky and translucent');
+
+  const site = fs.readFileSync(path.join(root, 'src/data/site.ts'), 'utf8');
+  assert.match(site, /monogram:\s*'eG'/, 'EXPERIENCE must include monogram badges');
+  assert.match(site, /monogram:\s*'FU'/, 'EDUCATION must include monogram badges');
+
+  const home = fs.readFileSync(path.join(root, 'src/pages/index.astro'), 'utf8');
+  assert.match(home, /avatar\.jpg/, 'index.astro must import portrait avatar.jpg');
+  assert.match(home, /Open to collaborations/, 'index.astro must render quiet availability status pill');
+  assert.match(home, /SocialIcon/, 'index.astro must render SocialIcon beside social links');
+  assert.match(home, /item\.monogram/, 'index.astro must render org monograms in Experience & Community');
+
+  const about = fs.readFileSync(path.join(root, 'src/pages/about.astro'), 'utf8');
+  assert.match(about, /avatar\.jpg/, 'about.astro must import portrait avatar.jpg');
+  assert.match(about, /item\.monogram/, 'about.astro must render Experience monograms');
+  assert.match(about, /edu\.monogram/, 'about.astro must render Education monograms');
+});

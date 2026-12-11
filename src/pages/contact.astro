@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialIcon from '../components/SocialIcon.astro';
 import { SITE, SOCIAL_LINKS } from '../data/site';
 ---
 
@@ -21,7 +22,10 @@ import { SITE, SOCIAL_LINKS } from '../data/site';
       {
         SOCIAL_LINKS.map((item) => (
           <div class="flex flex-col justify-between gap-2 py-5 sm:flex-row sm:items-baseline">
-            <dt class="font-display text-lg font-bold text-ink">{item.label}</dt>
+            <dt class="inline-flex items-center gap-2 font-display text-lg font-bold text-ink">
+              <SocialIcon label={item.label} class="h-4 w-4 shrink-0 text-ink-muted" />
+              <span>{item.label}</span>
+            </dt>
             <dd class="flex flex-wrap items-center gap-x-3 gap-y-1">
               <a
                 href={item.href}
