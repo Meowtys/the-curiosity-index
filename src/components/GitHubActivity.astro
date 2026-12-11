@@ -1,6 +1,12 @@
 ---
 import calendar from '../data/github.json';
 
+export interface Props {
+  indexNumber?: string;
+}
+
+const { indexNumber } = Astro.props;
+
 type DayTuple = [string, number, number];
 const weeks = calendar.weeks as DayTuple[][];
 const totalFormatted = calendar.total.toLocaleString('en-US');
@@ -35,9 +41,14 @@ weeks.forEach((week, col) => {
 
 <section class="mt-12 border-b border-hairline pb-10 sm:mt-14 sm:pb-12">
   <div class="flex flex-wrap items-baseline justify-between gap-4">
-    <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">
-      GitHub Activity
-    </h2>
+    <div class="flex items-baseline gap-2.5">
+      {indexNumber && (
+        <span aria-hidden="true" class="font-mono text-xs font-medium tabular-nums text-accent">{indexNumber}</span>
+      )}
+      <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">
+        GitHub Activity
+      </h2>
+    </div>
     <a
       href="https://github.com/Meowtys"
       target="_blank"
